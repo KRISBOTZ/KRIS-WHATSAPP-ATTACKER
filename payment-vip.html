@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Payment VIP | KRIS WHATSAPP ATTACKER</title>
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/payment-vip.css" />
+</head>
+<body>
+  <div id="app-loader" class="app-loader" aria-hidden="true" data-loader-variant="fast">
+    <div class="matrix-overlay" aria-hidden="true"></div>
+    <div class="loader-panel">
+      <div class="loader-logo" aria-hidden="true"></div>
+      <div class="terminal-lines" role="status" aria-live="polite">
+        <div class="tline">Initializing <span class="neon">VIP PAYMENT</span>...</div>
+        <div class="tline">Preparing QRIS & Transfer Details...</div>
+        <div class="tline">Awaiting Confirmation...</div>
+      </div>
+      <div class="loader-bar" aria-hidden="true"><span></span></div>
+      <div class="loader-sub">Unggah bukti pembayaran untuk verifikasi Admin.</div>
+    </div>
+  </div>
+
+  <div id="bg-matrix" class="bg-matrix" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="KRIS WHATSAPP ATTACKER">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-text">KRIS WHATSAPP ATTACKER</span>
+    </a>
+    <nav class="nav">
+      <a class="nav-link" href="layanan.html">Layanan</a>
+      <a class="nav-link" href="vip.html">VIP</a>
+      <a class="nav-link" href="kontak.html">Kontak</a>
+      <a class="btn btn-neon" href="order.html">Pesan Sekarang</a>
+    </nav>
+    <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="mobile-menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <div id="mobile-menu" class="mobile-menu" hidden>
+    <a class="mobile-link" href="layanan.html">Layanan</a>
+    <a class="mobile-link" href="vip.html">VIP</a>
+    <a class="mobile-link" href="dashboard-vip.html">Dashboard VIP</a>
+    <a class="mobile-link" href="dashboard-admin.html">Dashboard Admin</a>
+    <a class="mobile-link" href="kontak.html">Kontak</a>
+    <a class="btn btn-neon btn-block" href="order.html">Pesan Sekarang</a>
+    <a class="btn btn-ghost btn-block" href="login.html">Login</a>
+  </div>
+
+  <main>
+    <section class="section" style="padding-top:26px;">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">VIP MEMBER</h2>
+          <p class="section-sub">Rp20.000 • Setelah pembayaran, akun akan diverifikasi oleh Admin.</p>
+        </div>
+
+        <div class="grid-4" style="grid-template-columns: repeat(3, 1fr);">
+          <div class="stat-card">
+            <div class="stat-num" style="font-size:18px;">DANA</div>
+            <div class="stat-label" style="margin-top:10px; color:rgba(207,233,216,.95);">0857-8255-4720</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num" style="font-size:18px;">GOPAY</div>
+            <div class="stat-label" style="margin-top:10px; color:rgba(207,233,216,.95);">0857-8255-4720</div>
+          </div>
+          <div class="stat-card vip">
+            <div class="stat-num" style="font-size:18px;">QRIS</div>
+            <div style="margin-top:12px;">
+              <img id="qris-img" src="assets/qris-placeholder.png" alt="QRIS" style="width:100%; max-width:240px; border-radius:16px; border:1px solid rgba(57,255,20,.18); background: rgba(7,18,25,.45);" />
+              <div class="help" style="margin-top:10px;">Gunakan QRIS sesuai placeholder demo.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-callout" style="margin-top:18px;">
+          <div class="callout-icon" aria-hidden="true">📤</div>
+          <div class="callout-body">
+            <div class="callout-title">Upload Bukti Pembayaran</div>
+            <div class="callout-sub">JPG, PNG, JPEG, WEBP. Preview tersedia sebelum upload.</div>
+          </div>
+          <button id="sendWhatsappBtn" class="btn btn-ghost" type="button">Kirim di WhatsApp</button>
+        </div>
+
+        <div class="form" style="margin-top:18px;">
+          <div class="label" style="margin-bottom:8px;">Upload Bukti Transfer</div>
+
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px; align-items:end;">
+            <div>
+              <label class="label" for="pay-bukti">Upload Bukti Transfer</label>
+              <input id="pay-bukti" class="input" type="file" accept="image/jpeg,image/png,image/jpg,image/webp" />
+              <div class="help">Preview akan ditampilkan sebelum disimpan (demo: simpan ke localStorage).</div>
+            </div>
+            <div>
+              <label class="label">Preview</label>
+              <div style="border:1px solid rgba(57,255,20,.14); border-radius:16px; padding:12px; background: rgba(4,10,14,.35);">
+                <img id="pay-preview" alt="Preview bukti" style="display:none; width:100%; max-height:220px; object-fit:contain; border-radius:12px;" />
+                <div id="pay-hint" class="help" style="margin-top:0;">Belum ada gambar.</div>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:14px; display:flex; gap:12px; flex-wrap:wrap;">
+            <button id="pay-save" class="btn btn-neon" type="button">Kirim Bukti Pembayaran</button>
+            <a class="btn btn-ghost" href="vip.html">Kembali ke VIP</a>
+          </div>
+
+          <div id="payment-msg" class="help" style="margin-top:12px; min-height:18px;"></div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="footer-title">KRIS WHATSAPP ATTACKER</div>
+        <div class="footer-sub">WhatsApp Recovery Service</div>
+      </div>
+      <div class="footer-links">
+        <a class="footer-link" href="kontak.html">Instagram: @krisdesignreal23</a>
+        <a class="footer-link" href="kontak.html">Email: krisdesign0@gmail</a>
+      </div>
+      <div class="footer-actions">
+        <a class="btn btn-ghost" href="login.html">Login</a>
+        <a class="btn btn-neon" href="order.html">Order Now</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+  <script src="js/_toast.js" defer></script>
+  <script src="js/payment-vip.js" defer></script>
+</body>
+</html>
+

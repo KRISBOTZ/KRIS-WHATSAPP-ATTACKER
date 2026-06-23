@@ -1,0 +1,49 @@
+/* VIP Registration Page styling */
+
+.reg-shell{display:grid; grid-template-columns: 1fr 520px; gap:16px; align-items:start;}
+
+.reg-hero{
+  border-radius: 26px;
+  border:1px solid rgba(57,255,20,.14);
+  background: linear-gradient(180deg, rgba(7,18,25,.55), rgba(7,18,25,.30));
+  padding:18px;
+  box-shadow: var(--shadow2);
+  backdrop-filter: blur(15px);
+  position:relative;
+  overflow:hidden;
+}
+
+.reg-hero:before{
+  content:"";
+  position:absolute;
+  inset:-2px;
+  background: radial-gradient(700px 260px at 10% 0%, rgba(57,255,20,.18), transparent 45%);
+  opacity:.9;
+  pointer-events:none;
+}
+.reg-hero > *{position:relative;}
+
+.chip{display:inline-flex; align-items:center; padding:8px 12px; border-radius:999px; border:1px solid rgba(57,255,20,.16); background: rgba(7,18,25,.45); font-weight:1000; font-size:12px; color:rgba(207,233,216,.92);} 
+.reg-title{margin:12px 0 8px; font-size: clamp(22px, 3vw, 34px); letter-spacing:.4px; text-shadow: 0 0 28px rgba(57,255,20,.16);} 
+.reg-sub{margin:0; color:rgba(134,168,154,.95); font-weight:800;}
+
+.steps{margin-top:14px; display:flex; gap:12px; flex-wrap:wrap;}
+.step{display:flex; gap:10px; align-items:center; padding:10px 12px; border-radius:18px; border:1px solid rgba(57,255,20,.14); background: rgba(4,10,14,.35);} 
+.step-dot{width:14px; height:14px; border-radius:50%; border:1px solid rgba(57,255,20,.28); background: rgba(7,18,25,.55);} 
+.step-dot.active{background: rgba(57,255,20,.85); box-shadow: 0 0 22px rgba(57,255,20,.35);} 
+.step-txt{font-weight:1000; font-size:13px; color:rgba(207,233,216,.92);} 
+
+.reg-card{padding:18px;}
+
+.reg-card .actions{display:flex; gap:12px; flex-wrap:wrap; margin-top:12px; align-items:center;}
+.reg-card .actions .btn{flex:1; min-width:220px;}
+
+.fineprint{margin-top:12px; color:rgba(134,168,154,.95); font-weight:800; font-size:12.5px;}
+
+.grid2{display:grid; grid-template-columns: 1fr 1fr; gap:12px;}
+
+@media (max-width: 980px){
+  .reg-shell{grid-template-columns: 1fr;}
+  .grid2{grid-template-columns: 1fr;}
+}
+

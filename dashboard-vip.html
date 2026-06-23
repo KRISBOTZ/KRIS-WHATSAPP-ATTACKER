@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dashboard VIP | KRIS WHATSAPP ATTACKER</title>
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/vip.css" />
+</head>
+<body>
+  <div id="app-loader" class="app-loader" aria-hidden="true">
+    <div class="matrix-overlay" aria-hidden="true"></div>
+    <div class="loader-panel">
+      <div class="loader-logo" aria-hidden="true"></div>
+      <div class="terminal-lines" role="status" aria-live="polite">
+        <div class="tline">Initializing <span class="neon">VIP DASHBOARD</span>...</div>
+        <div class="tline">Mounting Recovery Content...</div>
+        <div class="tline">Memverifikasi akses VIP...</div>
+      </div>
+      <div class="loader-bar" aria-hidden="true"><span></span></div>
+      <div class="loader-sub">Memuat data recovery premium.</div>
+    </div>
+  </div>
+  <div id="bg-matrix" class="bg-matrix" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="KRIS WHATSAPP ATTACKER">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-text">KRIS WHATSAPP ATTACKER</span>
+    </a>
+    <nav class="nav">
+      <a class="nav-link" href="layanan.html">Layanan</a>
+      <a class="nav-link" href="vip.html">VIP</a>
+      <a class="nav-link" href="kontak.html">Kontak</a>
+      <a class="btn btn-neon" href="order.html">Pesan Sekarang</a>
+    </nav>
+    <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="mobile-menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <div id="mobile-menu" class="mobile-menu" hidden>
+    <a class="mobile-link" href="layanan.html">Layanan</a>
+    <a class="mobile-link" href="vip.html">VIP</a>
+    <a class="mobile-link" href="dashboard-vip.html">Dashboard VIP</a>
+    <a class="mobile-link" href="dashboard-admin.html">Dashboard Admin</a>
+    <a class="mobile-link" href="kontak.html">Kontak</a>
+    <a class="btn btn-neon btn-block" href="order.html">Pesan Sekarang</a>
+    <a class="btn btn-ghost btn-block" href="login.html">Login</a>
+  </div>
+
+  <script>
+    (function(){
+      const vipLogin = localStorage.getItem('vipLogin') === 'true';
+      const vipId = localStorage.getItem('vipId');
+      const vipStatus = localStorage.getItem('vipStatus');
+
+      if(!vipLogin || !vipId){
+        window.location.href = 'login.html';
+        return;
+      }
+
+      // Only allow AKTIF VIP into dashboard
+      if(vipStatus !== 'AKTIF'){
+        const msg = document.getElementById('vip-status');
+        if(msg){
+          if(vipStatus === 'PENDING' || vipStatus === 'MENUNGGU VERIFIKASI'){
+            msg.textContent = 'Akun Anda masih menunggu verifikasi Admin.';
+          } else if(vipStatus === 'DITOLAK'){
+            msg.textContent = 'Pendaftaran VIP Anda ditolak. Silakan hubungi Admin.';
+          } else{
+            msg.textContent = 'Akun VIP belum aktif.';
+          }
+        }
+        // block content by redirecting to login page
+        setTimeout(() => window.location.href = 'login.html', 650);
+      }
+    })();
+  </script>
+
+
+  <main>
+
+    <section class="section" style="padding-top:26px;">
+      <div class="container">
+        <div class="vip-shell">
+          <aside class="side">
+            <div class="side-title">Menu VIP</div>
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              <a class="active" href="#recovery">Daftar Teks Recovery</a>
+              <a href="#profil">Profil Member</a>
+              <a href="#riwayat">Riwayat Update</a>
+            </div>
+
+            <div style="margin-top:16px; border-top:1px solid rgba(57,255,20,.12); padding-top:14px;">
+              <div class="help" style="margin-top:0;">Status akses VIP:</div>
+              <div id="vip-status" class="help" style="margin-top:6px; color:rgba(57,255,20,.9);">Memuat...</div>
+
+              <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+                <a id="vip-logout" class="btn btn-ghost" href="login.html" style="flex:1; min-width:160px;">Logout</a>
+
+                <a class="btn btn-neon" href="vip.html" style="flex:1; min-width:160px;">Beli Lagi</a>
+              </div>
+
+            </div>
+          </aside>
+
+          <div class="admin-content">
+            <div class="admin-topbar">
+              <div>
+                <div class="title">Dashboard Member VIP</div>
+                <div class="sub" id="vip-email">—</div>
+              </div>
+              <div>
+                <a class="btn btn-ghost" href="order.html">Order</a>
+              </div>
+            </div>
+
+            <div id="recovery" class="form" style="margin-bottom:16px;">
+              <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:flex-end;">
+                <div style="flex:1; min-width:240px;">
+                  <label class="label" for="vip-search">Search</label>
+                  <input id="vip-search" class="input" type="text" placeholder="Cari berdasarkan judul / kategori" />
+                </div>
+                <div style="width:240px; max-width:100%;">
+                  <label class="label" for="vip-category">Kategori</label>
+                  <select id="vip-category" class="input">
+                    <option value="all">Semua</option>
+                  </select>
+                </div>
+                <div style="display:flex; gap:10px;">
+                  <button id="vip-copy-random" class="btn btn-neon" type="button">Copy Teks (Terpilih)</button>
+                </div>
+              </div>
+
+              <div style="margin-top:14px;">
+                <label class="label" style="margin-bottom:10px;">Daftar Recovery Teks</label>
+
+                <div id="vip-recovery-list" style="display:grid; gap:12px;">
+                  <!-- injected by vip.js -->
+                </div>
+              </div>
+
+              <div class="help" style="margin-top:12px;">Fitur: Copy Text, Search, Kategori, Tanggal Update.</div>
+            </div>
+
+            <div id="profil" class="form" style="margin-bottom:16px;">
+              <div style="display:flex; gap:12px; align-items:flex-start; flex-wrap:wrap;">
+                <div style="flex:1; min-width:260px;">
+                  <div class="label" style="margin-bottom:8px;">Profil Member</div>
+                  <div class="help" style="margin-top:0;">Profil tersimpan berdasarkan akun Anda.</div>
+                  <pre id="vip-profile" style="margin-top:12px; white-space:pre-wrap; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace; color: rgba(207,233,216,.92);"></pre>
+                </div>
+
+                <div style="flex:1; min-width:240px;">
+                  <div class="label" style="margin-bottom:8px;">Recovery Content</div>
+                  <div class="help" style="margin-top:0;">Judul dan kategori berasal dari <code>data/recovery-text.json</code>.</div>
+                  <div style="margin-top:12px; display:grid; gap:10px;">
+                    <div class="badge-pill ok">VIP Aktif</div>
+                    <div class="badge-pill">Data tersedia: <span id="vip-count">0</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div id="riwayat" class="form">
+              <div class="label" style="margin-bottom:8px;">Riwayat Update</div>
+              <div class="help" style="margin-top:0;">Tampilkan updatedAt untuk setiap teks.</div>
+              <div style="margin-top:12px; overflow:auto;">
+                <table class="table" aria-label="Riwayat Update">
+                  <thead>
+                    <tr>
+                      <th style="width:140px;">Tanggal</th>
+                      <th>Judul</th>
+                      <th style="width:160px;">Kategori</th>
+                    </tr>
+                  </thead>
+                  <tbody id="vip-history">
+                    <!-- injected by vip.js -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="footer-title">KRIS WHATSAPP ATTACKER</div>
+        <div class="footer-sub">WhatsApp Recovery Service</div>
+      </div>
+      <div class="footer-links">
+        <a class="footer-link" href="kontak.html">Instagram: @krisdesignreal23</a>
+        <a class="footer-link" href="kontak.html">Email: krisdesign0@gmail</a>
+      </div>
+      <div class="footer-actions">
+        <a class="btn btn-ghost" href="login.html">Login</a>
+        <a class="btn btn-neon" href="order.html">Order Now</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+  <script src="js/vip.js" defer></script>
+</body>
+</html>
+

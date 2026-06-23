@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Order | KRIS WHATSAPP ATTACKER</title>
+  <meta name="description" content="Form pemesanan pemulihan akun WhatsApp terblokir." />
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="app-loader" class="app-loader" aria-hidden="true">
+    <div class="matrix-overlay" aria-hidden="true"></div>
+    <div class="loader-panel">
+      <div class="loader-logo" aria-hidden="true"></div>
+      <div class="terminal-lines" role="status" aria-live="polite">
+        <div class="tline">Initializing <span class="neon">Order</span>...</div>
+        <div class="tline">Encrypting Form Session...</div>
+        <div class="tline">Loading Secure Fields...</div>
+      </div>
+      <div class="loader-bar" aria-hidden="true"><span></span></div>
+      <div class="loader-sub">Memuat formulir pemesanan.</div>
+    </div>
+  </div>
+  <div id="bg-matrix" class="bg-matrix" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="KRIS WHATSAPP ATTACKER">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-text">KRIS WHATSAPP ATTACKER</span>
+    </a>
+    <nav class="nav">
+      <a class="nav-link" href="layanan.html">Layanan</a>
+      <a class="nav-link" href="vip.html">VIP</a>
+      <a class="nav-link" href="kontak.html">Kontak</a>
+      <a class="btn btn-neon" href="order.html">Pesan Sekarang</a>
+    </nav>
+    <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="mobile-menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <div id="mobile-menu" class="mobile-menu" hidden>
+    <a class="mobile-link" href="layanan.html">Layanan</a>
+    <a class="mobile-link" href="vip.html">VIP</a>
+    <a class="mobile-link" href="dashboard-vip.html">Dashboard VIP</a>
+    <a class="mobile-link" href="dashboard-admin.html">Dashboard Admin</a>
+    <a class="mobile-link" href="kontak.html">Kontak</a>
+    <a class="btn btn-neon btn-block" href="order.html">Pesan Sekarang</a>
+    <a class="btn btn-ghost btn-block" href="login.html">Login</a>
+  </div>
+
+  <main>
+    <section class="section" style="padding-top:26px;">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Form Pemesanan</h2>
+          <p class="section-sub">Isi data dengan benar agar proses recovery tepat.</p>
+        </div>
+
+        <form id="order-form" class="form" novalidate>
+          <div class="grid-4" style="grid-template-columns: repeat(2, 1fr);">
+            <div>
+              <label class="label" for="nama">Nama Lengkap</label>
+              <input class="input" id="nama" name="nama" type="text" placeholder="Nama Anda" required />
+            </div>
+            <div>
+              <label class="label" for="waAktif">Nomor WhatsApp Aktif</label>
+              <input class="input" id="waAktif" name="waAktif" type="tel" placeholder="08xxxxxxxx" required />
+            </div>
+
+            <div>
+              <label class="label" for="waTerblokir">Nomor WhatsApp Terblokir</label>
+              <input class="input" id="waTerblokir" name="waTerblokir" type="tel" placeholder="08xxxxxxxx" required />
+            </div>
+
+            <div>
+              <label class="label" for="jenis">Jenis Pemblokiran</label>
+              <select id="jenis" name="jenis" required>
+                <option value="Spam">Spam</option>
+                <option value="Permanen Biasa">Permanen Biasa</option>
+                <option value="Permanen Baru">Permanen Baru</option>
+                <option value="Permanen 2-3 Bulan">Permanen 2-3 Bulan</option>
+                <option value="Permanen Sudah Lama">Permanen Sudah Lama</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="label" for="waktu">Waktu Terblokir</label>
+              <input class="input" id="waktu" name="waktu" type="text" placeholder="Contoh: 2026-06-01 / Juli 2025" />
+            </div>
+
+            <div>
+              <label class="label" for="tag">Tipe Layanan</label>
+              <input class="input" id="tag" name="tag" type="text" value="WhatsApp Recovery" readonly />
+            </div>
+
+            <div style="grid-column: 1 / -1;">
+              <label class="label" for="kronologi">Penyebab / Kronologi Pemblokiran</label>
+              <textarea class="input" id="kronologi" name="kronologi" placeholder="Jelaskan kronologi singkat..." required></textarea>
+              <div class="help">Tip: tulis perangkat, waktu kejadian, dan pesan peringatan jika ada.</div>
+            </div>
+
+            <div style="grid-column: 1 / -1;">
+              <label class="label" for="screenshot">Upload Screenshot WhatsApp Terblokir</label>
+              <input class="input" id="screenshot" name="screenshot" type="file" accept="image/jpeg,image/png,image/jpg,image/webp" required />
+              <div class="help">Support: JPG, PNG, JPEG, WEBP</div>
+
+              <div style="margin-top:14px;">
+                <div class="label" style="margin-bottom:10px;">Preview</div>
+                <div class="panel-callout" style="padding:14px; justify-content:flex-start;">
+                  <div style="width:180px;">
+                    <div class="glow-card" style="padding:12px; justify-content:center;">
+                      <span style="font-weight:1000; color:rgba(207,233,216,.85);">Belum ada gambar</span>
+                    </div>
+                  </div>
+                  <div style="flex:1;">
+                    <img id="preview-img" alt="Preview screenshot" style="display:none; width:100%; border-radius:16px; border:1px solid rgba(57,255,20,.18); box-shadow: var(--shadow);" />
+                    <div class="help" id="file-hint">Upload untuk melihat preview.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:12px; margin-top:18px; flex-wrap:wrap;">
+            <button class="btn btn-ghost" type="reset">Reset</button>
+            <button class="btn btn-neon" type="submit">Lanjut ke Payment</button>
+          </div>
+
+          <div class="help" style="margin-top:12px;">
+            * Demo site: data order akan disimpan sementara di <b>localStorage</b> untuk menampilkan ringkasan di halaman payment.
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0;">
+      <div class="container">
+        <div class="panel-callout">
+          <div class="callout-icon" aria-hidden="true">🔒</div>
+          <div class="callout-body">
+            <div class="callout-title">Privasi Terjamin</div>
+            <div class="callout-sub">Jangan bagikan OTP. Pada produksi, validasi dan penyimpanan harus via backend.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="footer-title">KRIS WHATSAPP ATTACKER</div>
+        <div class="footer-sub">WhatsApp Recovery Service</div>
+      </div>
+      <div class="footer-links">
+        <a class="footer-link" href="kontak.html">Instagram: @krisdesignreal23</a>
+        <a class="footer-link" href="kontak.html">Email: krisdesign0@gmail</a>
+      </div>
+      <div class="footer-actions">
+        <a class="btn btn-ghost" href="login.html">Login</a>
+        <a class="btn btn-neon" href="order.html">Order Now</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+  <script>
+    // ===== Order form client-only demo (no backend) =====
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.getElementById('order-form');
+      const input = document.getElementById('screenshot');
+      const preview = document.getElementById('preview-img');
+      const fileHint = document.getElementById('file-hint');
+
+      input?.addEventListener('change', () => {
+        const file = input.files && input.files[0];
+        if (!file) return;
+        const okTypes = ['image/jpeg','image/png','image/jpg','image/webp'];
+        if (!okTypes.includes(file.type)) {
+          fileHint.textContent = 'Format tidak didukung. Gunakan JPG/PNG/JPEG/WEBP.';
+          preview.style.display = 'none';
+          input.value = '';
+          return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = () => {
+          preview.src = reader.result;
+          preview.style.display = 'block';
+          fileHint.textContent = `Preview siap: ${file.name}`;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      form?.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        // basic validation
+        const requiredIds = ['nama','waAktif','waTerblokir','jenis','kronologi','screenshot'];
+        for (const id of requiredIds) {
+          const el = document.getElementById(id);
+          if (!el) continue;
+          if ((el.type === 'file' && (!el.files || !el.files[0])) || !el.value) {
+            alert('Lengkapi form: ' + el.previousElementSibling?.textContent?.trim());
+            el.focus();
+            return;
+          }
+        }
+
+        const payload = {
+          nama: document.getElementById('nama').value.trim(),
+          waAktif: document.getElementById('waAktif').value.trim(),
+          waTerblokir: document.getElementById('waTerblokir').value.trim(),
+          jenis: document.getElementById('jenis').value,
+          waktu: document.getElementById('waktu').value.trim(),
+          kronologi: document.getElementById('kronologi').value.trim(),
+          screenshotName: document.getElementById('screenshot').files[0]?.name || ''
+        };
+
+        // Store only metadata (not file content) for demo
+        localStorage.setItem('kris_order_demo', JSON.stringify(payload));
+        window.location.href = 'payment.html';
+      });
+    });
+  </script>
+</body>
+</html>
+

@@ -1,0 +1,15 @@
+/* VIP Admin Pending table styling extras */
+
+.badge-status{
+  display:inline-flex; align-items:center; justify-content:center;
+  padding:6px 10px; border-radius:999px;
+  border:1px solid rgba(57,255,20,.18);
+  font-weight:1000; font-size:12px;
+  background: rgba(7,18,25,.45);
+}
+
+.badge-akif{border-color: rgba(57,255,20,.35); color: rgba(57,255,20,.95);}
+.badge-pending{border-color: rgba(255,210,74,.35); color: rgba(255,210,74,.95);}
+.badge-menunggu{border-color: rgba(0,255,153,.35); color: rgba(0,255,153,.95);}
+.badge-ditolak{border-color: rgba(255,59,59,.35); color: rgba(255,59,59,.95);}
+

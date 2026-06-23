@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dashboard Admin | KRIS WHATSAPP ATTACKER</title>
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+  <!-- LOADING SCREEN -->
+  <div id="app-loader" class="app-loader" aria-hidden="true">
+    <div class="matrix-overlay" aria-hidden="true"></div>
+    <div class="loader-panel">
+      <div class="loader-logo" aria-hidden="true"></div>
+      <div class="terminal-lines" role="status" aria-live="polite">
+        <div class="tline">Initializing <span class="neon">ADMIN PANEL</span>...</div>
+        <div class="tline">Loading VIP Database...</div>
+        <div class="tline">Connecting Secure Server...</div>
+      </div>
+      <div class="loader-bar" aria-hidden="true"><span></span></div>
+      <div class="loader-sub">Access Granted</div>
+    </div>
+  </div>
+
+  <div id="bg-matrix" class="bg-matrix" aria-hidden="true"></div>
+
+
+  <!-- Premium toast host placeholder -->
+  <div id="kris-toast-root" aria-live="polite" aria-relevant="additions" style="display:none;"></div>
+
+  <!-- Header -->
+
+
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="KRIS WHATSAPP ATTACKER">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-text">KRIS WHATSAPP ATTACKER</span>
+    </a>
+    <nav class="nav">
+      <a class="nav-link" href="layanan.html">Layanan</a>
+      <a class="nav-link" href="vip.html">VIP</a>
+      <a class="nav-link" href="kontak.html">Kontak</a>
+      <a class="btn btn-neon" href="order.html">Pesan Sekarang</a>
+    </nav>
+    <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="mobile-menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="mobile-menu" hidden>
+    <a class="mobile-link" href="layanan.html">Layanan</a>
+    <a class="mobile-link" href="vip.html">VIP</a>
+    <a class="mobile-link" href="dashboard-vip.html">Dashboard VIP</a>
+    <a class="mobile-link" href="dashboard-admin.html">Dashboard Admin</a>
+    <a class="mobile-link" href="kontak.html">Kontak</a>
+    <a class="btn btn-neon btn-block" href="order.html">Pesan Sekarang</a>
+    <a class="btn btn-ghost btn-block" href="login.html">Login</a>
+  </div>
+
+  <script>
+    (function(){
+      const adminLogin = localStorage.getItem('adminLogin');
+      if(adminLogin !== 'true'){
+        window.location.href = 'login.html';
+      }
+    })();
+  </script>
+
+  <main>
+
+    <section class="section" style="padding-top:26px;">
+      <div class="container">
+        <div class="admin-shell">
+          <!-- Sidebar -->
+          <aside class="side admin-side" style="position:sticky; top:86px;">
+            <div class="admin-side-head">
+              <div class="admin-side-logo" aria-hidden="true"></div>
+              <div>
+                <div class="admin-side-title">ADMIN CONSOLE</div>
+                <div class="admin-side-sub">Cyber Security SaaS</div>
+              </div>
+            </div>
+
+            <div class="admin-side-menu" role="navigation" aria-label="Menu Admin">
+              <a class="menu-item active" href="#dashboard" data-active="dashboard">
+                <span class="menu-ico" aria-hidden="true">⎈</span>
+                <span class="menu-txt">Dashboard</span>
+                <span class="menu-ind"></span>
+              </a>
+              <a class="menu-item" href="#kelola-vip" data-active="kelola-vip">
+                <span class="menu-ico" aria-hidden="true">★</span>
+                <span class="menu-txt">Kelola Member VIP</span>
+                <span class="menu-ind"></span>
+              </a>
+              <a class="menu-item" href="#kelola-recovery" data-active="kelola-recovery">
+                <span class="menu-ico" aria-hidden="true">⧉</span>
+                <span class="menu-txt">Kelola Konten Recovery</span>
+                <span class="menu-ind"></span>
+              </a>
+              <a class="menu-item" href="#riwayat-login" data-active="riwayat-login">
+                <span class="menu-ico" aria-hidden="true">⟲</span>
+                <span class="menu-txt">Riwayat Akses</span>
+                <span class="menu-ind"></span>
+              </a>
+              <a class="menu-item" href="#pengaturan" data-active="pengaturan">
+                <span class="menu-ico" aria-hidden="true">⚙</span>
+                <span class="menu-txt">Pengaturan Sistem</span>
+                <span class="menu-ind"></span>
+              </a>
+            </div>
+
+            <div class="admin-side-foot">
+              <div class="help" style="margin-top:0;">Dashboard Administrator</div>
+              <div id="admin-status" class="help admin-status" style="margin-top:6px; color:rgba(57,255,20,.9);">Memuat...</div>
+              <div class="admin-side-actions">
+                <button id="admin-logout" class="btn btn-ghost btn-full" type="button">Logout</button>
+                <a class="btn btn-neon btn-full" href="vip.html">Lihat VIP</a>
+              </div>
+            </div>
+          </aside>
+
+
+          <!-- Content -->
+          <div>
+            <div id="dashboard" class="form admin-dashboard" style="margin-bottom:16px;">
+                <div class="admin-section-head">
+                  <div>
+                    <div class="label" style="margin-bottom:6px;">Dashboard Administrator</div>
+                    <div class="help" style="margin-top:0;">
+                    Kelola member VIP dan konten recovery melalui sistem.
+                  </div>
+                </div>
+                <div class="status-pill" style="margin-left:auto;">
+                  <span class="pulse" aria-hidden="true"></span>
+                  <span id="admin-system-status">Control Plane: ONLINE</span>
+                </div>
+              </div>
+
+              <div class="grid-4 admin-stats" style="margin-top:14px;">
+                <div class="stat-card vip" data-stat="vip-active">
+                  <div class="stat-top">
+                    <div class="stat-ico" aria-hidden="true">★</div>
+                    <div>
+                      <div class="stat-label">VIP Aktif</div>
+                      <div class="stat-num"><span id="stat-vip-active">0</span></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="stat-card" data-stat="total-recovery">
+                  <div class="stat-top">
+                    <div class="stat-ico" aria-hidden="true">⧉</div>
+                    <div>
+                      <div class="stat-label">Total Template</div>
+                      <div class="stat-num"><span id="stat-total-template">0</span></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="stat-card" data-stat="login-today">
+                  <div class="stat-top">
+                    <div class="stat-ico" aria-hidden="true">⟲</div>
+                    <div>
+                      <div class="stat-label">Login Hari Ini</div>
+                      <div class="stat-num"><span id="stat-login-today">0</span></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="stat-card" data-stat="system-online">
+                  <div class="stat-top">
+                    <div class="stat-ico" aria-hidden="true">⌁</div>
+                    <div>
+                      <div class="stat-label">Status Sistem</div>
+                      <div class="stat-num" style="color: var(--neon);"><span id="stat-system-online">ONLINE</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+
+            <!-- Kelola VIP -->
+            <div id="kelola-vip" class="form" style="margin-bottom:16px;">
+              <div class="label" style="margin-bottom:8px;">Kelola VIP</div>
+
+              <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
+                <div>
+                  <label class="label" for="vip-q">Cari VIP</label>
+                  <input id="vip-q" class="input" type="text" placeholder="Cari nama atau email" />
+                </div>
+                <div>
+                  <label class="label" for="vip-search-status">Filter Status</label>
+                  <select id="vip-search-status" class="input">
+                    <option value="all">Semua</option>
+                    <option value="active">Aktif</option>
+                    <option value="inactive">Nonaktif</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="table-scroll" style="margin-top:14px; overflow:auto;">
+                <table class="table" aria-label="Kelola VIP">
+                  <thead class="sticky-thead">
+                    <tr>
+                      <th style="width:190px;">Nama</th>
+                      <th style="width:240px;">Email</th>
+                      <th style="width:160px;">Tanggal Daftar</th>
+                      <th style="width:160px;">Status</th>
+                      <th style="width:240px;">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="vip-table-body">
+                    <!-- injected by admin.js -->
+                  </tbody>
+                </table>
+
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px; margin-top:14px;">
+
+                  <div>
+                    <div class="float-field">
+                      <input id="vip-add-name" class="input" type="text" placeholder=" " autocomplete="off" />
+                      <label class="float-label" for="vip-add-name">Nama VIP</label>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="float-field">
+                      <input id="vip-add-email" class="input" type="email" placeholder=" " autocomplete="off" />
+                      <label class="float-label" for="vip-add-email">Email</label>
+                    </div>
+                  </div>
+
+                </div>
+
+                <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:14px;">
+                  <button id="vip-add-btn" class="btn btn-neon" type="button">Tambah VIP</button>
+                  <button id="vip-reset-btn" class="btn btn-ghost" type="button">Reset Form</button>
+                </div>
+
+                <div class="admin-table-footer">
+                  <div class="help" style="margin-top:0;">Data VIP tersimpan di sistem.</div>
+                  <div class="pagination" aria-label="Pagination VIP">
+                    <button class="page-btn" type="button" data-page="prev">Prev</button>
+                    <div class="page-info" aria-live="polite">Hal 1</div>
+                    <button class="page-btn" type="button" data-page="next">Next</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+
+            <!-- Kelola Recovery Text -->
+            <div id="kelola-recovery" class="form" style="margin-bottom:16px;">
+              <div class="label" style="margin-bottom:8px;">Kelola Teks Recovery</div>
+
+              <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
+                <div>
+                  <label class="label" for="rt-id">ID</label>
+                  <input id="rt-id" class="input" type="text" placeholder="rt-xxx" />
+                </div>
+                <div>
+                  <label class="label" for="rt-category">Kategori</label>
+                  <input id="rt-category" class="input" type="text" placeholder="Contoh: Permanen Baru" />
+                </div>
+                <div style="grid-column: 1 / -1;">
+                  <label class="label" for="rt-title">Judul</label>
+                  <input id="rt-title" class="input" type="text" placeholder="Judul teks recovery" />
+                </div>
+                <div style="grid-column: 1 / -1;">
+                  <label class="label" for="rt-text">Teks Recovery</label>
+                  <textarea id="rt-text" class="input" placeholder="Masukkan template teks..." style="min-height:160px;"></textarea>
+                </div>
+              </div>
+
+              <div style="margin-top:14px; overflow:auto;">
+                <table class="table" aria-label="Kelola Recovery Text">
+                  <thead>
+                    <tr>
+                      <th>Judul</th>
+                      <th style="width:200px;">Kategori</th>
+                      <th style="width:160px;">Tanggal Update</th>
+                      <th style="width:240px;">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="recovery-table-body">
+                    <!-- injected by admin.js -->
+                  </tbody>
+                </table>
+              </div>
+
+              <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:14px;">
+                <button id="rt-save-btn" class="btn btn-neon" type="button">Simpan/Edit</button>
+                <button id="rt-publish-btn" class="btn btn-ghost" type="button">Publish Teks Baru</button>
+                <button id="rt-reset-btn" class="btn btn-ghost" type="button">Reset</button>
+              </div>
+
+              <div class="help" style="margin-top:10px;">Publikasi template memperbarui konten VIP sesuai kebutuhan.</div>
+            </div>
+
+            <!-- Riwayat Login -->
+            <div id="riwayat-login" class="form" style="margin-bottom:16px;">
+              <div class="label" style="margin-bottom:8px;">Riwayat Login</div>
+              <div style="overflow:auto;">
+                <table class="table" aria-label="Riwayat Login">
+                  <thead>
+                    <tr>
+                      <th style="width:160px;">Waktu</th>
+                      <th style="width:200px;">Role</th>
+                      <th>Email</th>
+                    </tr>
+                  </thead>
+                  <tbody id="login-history-body">
+                    <!-- injected by admin.js -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Pengaturan -->
+            <div id="pengaturan" class="form">
+              <div class="label" style="margin-bottom:8px;">Pengaturan Website</div>
+
+              <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
+                <div>
+                  <label class="label" for="set-title">Nama Situs</label>
+                  <input id="set-title" class="input" type="text" placeholder="KRIS WHATSAPP ATTACKER" />
+                </div>
+                <div>
+                  <label class="label" for="set-instagram">Instagram</label>
+                  <input id="set-instagram" class="input" type="text" placeholder="@krisdesignreal23" />
+                </div>
+                <div>
+                  <label class="label" for="set-whatsapp">Nomor WhatsApp</label>
+                  <input id="set-whatsapp" class="input" type="text" placeholder="0857-8255-4720" />
+                </div>
+                <div>
+                  <label class="label" for="set-email">Email</label>
+                  <input id="set-email" class="input" type="email" placeholder="krisdesign0@gmail" />
+                </div>
+              </div>
+
+              <div style="margin-top:14px; display:flex; gap:12px; flex-wrap:wrap;">
+                <button id="set-save-btn" class="btn btn-neon" type="button">Simpan Pengaturan</button>
+                <button id="set-reset-btn" class="btn btn-ghost" type="button">Reset</button>
+              </div>
+
+              <div class="help" style="margin-top:10px;">Pengaturan tersimpan di sistem.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="footer-title">KRIS WHATSAPP ATTACKER</div>
+        <div class="footer-sub">WhatsApp Recovery Service</div>
+      </div>
+      <div class="footer-links">
+        <a class="footer-link" href="kontak.html">Instagram: @krisdesignreal23</a>
+        <a class="footer-link" href="kontak.html">Email: krisdesign0@gmail</a>
+      </div>
+      <div class="footer-actions">
+        <a class="btn btn-ghost" href="login.html">Login</a>
+        <a class="btn btn-neon" href="order.html">Order Now</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+  <script src="js/_toast.js" defer></script>
+  <script src="js/admin.js" defer></script>
+</body>
+</html>
+
+
+

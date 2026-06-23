@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Payment | KRIS WHATSAPP ATTACKER</title>
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="app-loader" class="app-loader" aria-hidden="true">
+    <div class="matrix-overlay" aria-hidden="true"></div>
+    <div class="loader-panel">
+      <div class="loader-logo" aria-hidden="true"></div>
+      <div class="terminal-lines" role="status" aria-live="polite">
+        <div class="tline">Initializing <span class="neon">Payment</span>...</div>
+        <div class="tline">Securing Payment Session...</div>
+        <div class="tline">Loading QRIS...</div>
+      </div>
+      <div class="loader-bar" aria-hidden="true"><span></span></div>
+      <div class="loader-sub">Memuat metode pembayaran.</div>
+    </div>
+  </div>
+  <div id="bg-matrix" class="bg-matrix" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="KRIS WHATSAPP ATTACKER">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-text">KRIS WHATSAPP ATTACKER</span>
+    </a>
+    <nav class="nav">
+      <a class="nav-link" href="layanan.html">Layanan</a>
+      <a class="nav-link" href="vip.html">VIP</a>
+      <a class="nav-link" href="kontak.html">Kontak</a>
+      <a class="btn btn-neon" href="order.html">Pesan Sekarang</a>
+    </nav>
+    <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="mobile-menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <div id="mobile-menu" class="mobile-menu" hidden>
+    <a class="mobile-link" href="layanan.html">Layanan</a>
+    <a class="mobile-link" href="vip.html">VIP</a>
+    <a class="mobile-link" href="dashboard-vip.html">Dashboard VIP</a>
+    <a class="mobile-link" href="dashboard-admin.html">Dashboard Admin</a>
+    <a class="mobile-link" href="kontak.html">Kontak</a>
+    <a class="btn btn-neon btn-block" href="order.html">Pesan Sekarang</a>
+    <a class="btn btn-ghost btn-block" href="login.html">Login</a>
+  </div>
+
+  <main>
+    <section class="section" style="padding-top:26px;">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Payment Methods</h2>
+          <p class="section-sub">Silakan transfer sesuai metode yang dipilih.</p>
+        </div>
+
+        <div class="grid-4" style="grid-template-columns: repeat(3, 1fr);">
+          <div class="stat-card">
+            <div class="stat-num" style="font-size:18px;">DANA</div>
+            <div class="stat-label" style="margin-top:10px; color:rgba(207,233,216,.95);">0857-8255-4720</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num" style="font-size:18px;">GOPAY</div>
+            <div class="stat-label" style="margin-top:10px; color:rgba(207,233,216,.95);">0857-8255-4720</div>
+          </div>
+          <div class="stat-card vip">
+            <div class="stat-num" style="font-size:18px;">QRIS</div>
+            <div style="margin-top:12px;">
+              <!-- QRIS asset may not be valid file in demo; we keep UI fallback via JS -->
+              <img id="qris-img" src="assets/qris-placeholder.png" alt="QRIS" style="width:100%; max-width:240px; border-radius:16px; border:1px solid rgba(57,255,20,.18); background: rgba(7,18,25,.45);" />
+              <div class="help" style="margin-top:10px;">Gunakan QRIS sesuai placeholder demo.</div>
+            </div>
+          </div>
+        </div>
+
+
+        <div class="panel-callout" style="margin-top:18px;">
+          <div class="callout-icon" aria-hidden="true">📤</div>
+          <div class="callout-body">
+            <div class="callout-title">Upload Bukti Pembayaran</div>
+            <div class="callout-sub">Silakan upload bukti pembayaran setelah transfer.</div>
+          </div>
+          <button id="sendWhatsappBtn" class="btn btn-neon" type="button">Kirim di WhatsApp</button>
+        </div>
+
+        <div class="form" style="margin-top:18px;">
+          <div class="label" style="margin-bottom:8px;">Upload Bukti Pembayaran</div>
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px; align-items:end;">
+            <div>
+              <label class="label" for="pay-bukti">Bukti Transfer (JPG/PNG/JPEG/WEBP)</label>
+              <input id="pay-bukti" class="input" type="file" accept="image/jpeg,image/png,image/jpg,image/webp" />
+              <div class="help">Preview akan ditampilkan sebelum dikirim (demo: tidak ada upload ke server).</div>
+            </div>
+            <div>
+              <label class="label">Preview</label>
+              <div style="border:1px solid rgba(57,255,20,.14); border-radius:16px; padding:12px; background: rgba(4,10,14,.35);">
+                <img id="pay-preview" alt="Preview bukti" style="display:none; width:100%; max-height:220px; object-fit:contain; border-radius:12px;" />
+                <div id="pay-hint" class="help" style="margin-top:0;">Belum ada gambar.</div>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:14px; display:flex; gap:12px; flex-wrap:wrap;">
+            <button id="pay-save-demo" class="btn btn-neon" type="button">Simpan Demo Bukti</button>
+            <button id="sendWhatsappBtn2" class="btn btn-ghost" type="button">Kirim di WhatsApp</button>
+          </div>
+
+          <div class="label" style="margin-top:18px; margin-bottom:8px;">Ringkasan Order (Demo)</div>
+          <pre id="order-summary" style="margin:0; white-space:pre-wrap; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace; color: rgba(207,233,216,.92);">Memuat...</pre>
+
+        </div>
+
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="footer-title">KRIS WHATSAPP ATTACKER</div>
+        <div class="footer-sub">WhatsApp Recovery Service</div>
+      </div>
+      <div class="footer-links">
+        <a class="footer-link" href="kontak.html">Instagram: @krisdesignreal23</a>
+        <a class="footer-link" href="kontak.html">Email: krisdesign0@gmail</a>
+      </div>
+      <div class="footer-actions">
+        <a class="btn btn-ghost" href="login.html">Login</a>
+        <a class="btn btn-neon" href="order.html">Order Now</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+  <script>
+    // Payment page demo:
+    // - preview file before sending
+    // - save only metadata + dataURL to localStorage for UX demo
+    document.addEventListener('DOMContentLoaded', () => {
+      // ---- WhatsApp Admin (Kirim di WhatsApp)
+      // Ringkasan order
+      const el = document.getElementById('order-summary');
+      try{
+        const raw = localStorage.getItem('kris_order_demo');
+        const data = raw ? JSON.parse(raw) : null;
+        el.textContent = data ? JSON.stringify(data, null, 2) : 'Belum ada data order. Kembali ke halaman order.';
+      }catch(e){
+        el.textContent = 'Gagal memuat ringkasan order.';
+      }
+
+      // Upload bukti pembayaran (demo)
+      const input = document.getElementById('pay-bukti');
+      const previewImg = document.getElementById('pay-preview');
+      const hint = document.getElementById('pay-hint');
+      const saveBtn = document.getElementById('pay-save-demo');
+
+      let pending = null;
+
+      input?.addEventListener('change', () => {
+        const file = input.files && input.files[0];
+        if (!file) return;
+
+        const okTypes = ['image/jpeg','image/png','image/jpg','image/webp'];
+        if (!okTypes.includes(file.type)) {
+          if (hint) hint.textContent = 'Format tidak didukung. Gunakan JPG/PNG/JPEG/WEBP.';
+          if (previewImg) previewImg.style.display = 'none';
+          input.value = '';
+          pending = null;
+          return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = () => {
+          pending = { name: file.name, type: file.type, size: file.size, dataUrl: String(reader.result || '') };
+          if (previewImg) {
+            previewImg.src = pending.dataUrl;
+            previewImg.style.display = 'block';
+          }
+          if (hint) hint.textContent = 'Preview siap: ' + file.name;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      saveBtn?.addEventListener('click', () => {
+        if (!pending) {
+          alert('Silakan upload bukti pembayaran dulu.');
+          return;
+        }
+        localStorage.setItem('kris_payment_bukti_demo', JSON.stringify({
+          ...pending,
+          savedAt: new Date().toISOString()
+        }));
+        alert('Bukti pembayaran tersimpan (demo).');
+      });
+
+      // Kirim Bukti -> Buka WhatsApp Admin (dengan pesan otomatis)
+      const btns = [document.getElementById('sendWhatsappBtn'), document.getElementById('sendWhatsappBtn2')].filter(Boolean);
+      const WA_ADMIN_URL_BASE = window.KRISWHATSAPP?.buildWaAdminUrl ? null : 'https://wa.me/6285782554720';
+
+      function getOrderDemo(){
+        try{
+          const raw = localStorage.getItem('kris_order_demo');
+          return raw ? JSON.parse(raw) : null;
+        }catch(e){
+          return null;
+        }
+      }
+
+      function hasProofSelected(){
+        const inputEl = document.getElementById('pay-bukti');
+        const fileSelected = !!(inputEl && inputEl.files && inputEl.files[0]);
+        if(fileSelected) return true;
+        // demo fallback
+        try{
+          const raw = localStorage.getItem('kris_payment_bukti_demo');
+          const data = raw ? JSON.parse(raw) : null;
+          return !!(data && data.dataUrl);
+        }catch(e){
+          return false;
+        }
+      }
+
+      function openWithMessage(){
+        const toast = window.KRISTOAST?.show;
+        const show = (m, k='info') => {
+          try{ if(typeof toast === 'function') toast.call(window.KRISTOAST, m, k); else window.alert(m); }catch(e){ window.alert(m); }
+        };
+
+        if(!hasProofSelected()){
+          show('Silakan upload bukti pembayaran terlebih dahulu.', 'bad');
+          return;
+        }
+
+        const order = getOrderDemo() || {};
+        const nama = order.nama || '';
+        // Email tidak ada di order.html saat ini => kosong
+        const email = '';
+        // Gunakan nomor WA dari form; pakai waTerblokir sebagai "Nomor WhatsApp" yang relevan
+        const nomor = order.waTerblokir || order.waAktif || '';
+        const layanan = order.jenis || order.tag || 'WhatsApp Recovery';
+
+        const text = `Halo Admin KRIS WHATSAPP ATTACKER\n\nSaya sudah melakukan pembayaran.\n\nNama : ${nama}\nEmail : ${email}\nNomor WhatsApp : ${nomor}\nLayanan : ${layanan}\n\nMohon dilakukan verifikasi pembayaran.\n\nTerima kasih.`;
+
+        if(window.KRISWHATSAPP && typeof window.KRISWHATSAPP.openWhatsAppAdmin === 'function'){
+          window.KRISTOAST?.show?.('Mengalihkan ke WhatsApp...', 'info');
+          setTimeout(() => window.KRISWHATSAPP.openWhatsAppAdmin(text), 0);
+          return;
+        }
+
+        show('Mengalihkan ke WhatsApp...', 'info');
+        const url = `https://wa.me/6285782554720?text=${encodeURIComponent(text)}`;
+        setTimeout(() => window.open(url, '_blank', 'noopener,noreferrer'), 1000);
+      }
+
+      btns.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          openWithMessage();
+        });
+      });
+
+    });
+  </script>
+</body>
+</html>
+
